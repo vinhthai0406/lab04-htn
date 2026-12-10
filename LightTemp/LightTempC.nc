@@ -8,6 +8,7 @@ module LightTempC {
 }
 implementation {
     bool waitingForLight = FALSE;
+    uint16_t lastLight;
 
     event void Boot.booted() {
         call Timer0.startPeriodic(2000);
@@ -27,7 +28,6 @@ implementation {
         }
 
         call TempRead.read();
-        // Tạm giữ giá trị ánh sáng để in cùng nhiệt độ ở callback kế tiếp.
         lastLight = light;
     }
 

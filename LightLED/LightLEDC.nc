@@ -5,8 +5,6 @@ module LightLEDC {
     uses interface Read<uint16_t> as Light;
 }
 implementation {
-    // Ngưỡng ví dụ theo số đo ADC thô, KHÔNG phải lux.
-    // Cần đo thử và điều chỉnh theo mote/môi trường.
     const uint16_t LOW_LIMIT = 100;
     const uint16_t HIGH_LIMIT = 1000;
 
@@ -34,11 +32,11 @@ implementation {
         call Leds.set(0);
 
         if (value > HIGH_LIMIT) {
-            call Leds.led0On();       // LED đỏ
+            call Leds.led0On();
         } else if (value >= LOW_LIMIT) {
-            call Leds.led2On();       // LED vàng
+            call Leds.led2On();
         } else {
-            call Leds.led1On();       // LED xanh lá, thay cho xanh dương
+            call Leds.led1On();
         }
     }
 }
